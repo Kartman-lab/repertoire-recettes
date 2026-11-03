@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mes recettes</title>
+    <meta name="description" content="Le répertoire de recettes de maman : photographier, ranger, retrouver." />
+    <meta name="theme-color" content="#1f3f8f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Recettes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icone-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-photo" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></symbol>
+      <symbol id="i-livre" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></symbol>
+      <symbol id="i-panier" viewBox="0 0 24 24"><path d="m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9" /></symbol>
+      <symbol id="i-micro" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" /></symbol>
+      <symbol id="i-reglages" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4" /></symbol>
+      <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-chercher" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5" /><path d="m21 21-4.5-4.5" /></symbol>
+      <symbol id="i-plume" viewBox="0 0 24 24"><path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z" /></symbol>
+    </svg>
+
+    <header class="haut">
+      <h1 id="titre-vue">Mes recettes</h1>
+      <button id="ouvrir-reglages" class="bouton-icone" type="button" aria-label="Sauvegarde et réglages">
+        <svg aria-hidden="true"><use href="#i-reglages" /></svg>
+      </button>
+    </header>
+
+    <main>
+      <section id="vue-scanner" data-titre="Ajouter une recette" hidden>
+        <p class="aide">Pose la fiche ou le livre bien à plat, près d’une fenêtre, et cadre toute la recette. Si elle tient sur deux pages, photographie-les l’une après l’autre.</p>
+        <label class="grand-bouton" for="camera">
+          <svg aria-hidden="true"><use href="#i-photo" /></svg>
+          <span id="libelle-photos">Photographier la recette</span>
+        </label>
+        <!-- capture : ouvre directement l'appareil photo (sans, Android récent n'ouvre que la galerie) -->
+        <input id="camera" class="invisible photo" type="file" accept="image/*" capture="environment" />
+        <label class="bouton discret" for="galerie">Choisir une photo déjà prise</label>
+        <input id="galerie" class="invisible photo" type="file" accept="image/*" multiple />
+        <ul id="pages" class="pages" aria-label="Pages choisies"></ul>
+        <button id="lire" class="bouton principal" type="button" hidden>Lire la recette</button>
+        <p id="etat-scan" class="etat" role="status" aria-live="polite"></p>
+        <hr />
+        <button id="ecrire" class="bouton" type="button">
+          <svg aria-hidden="true"><use href="#i-plume" /></svg>
+          Écrire une recette à la main
+        </button>
+      </section>
+
+      <section id="vue-recettes" data-titre="Mes recettes">
+        <div class="champ-recherche">
+          <svg aria-hidden="true"><use href="#i-chercher" /></svg>
+          <input id="recherche" type="search" placeholder="Titre ou ingrédient" aria-label="Chercher une recette par titre ou ingrédient" autocomplete="off" />
+        </div>
+        <fieldset class="puces" id="filtres-categorie"><legend class="invisible">Catégorie</legend></fieldset>
+        <fieldset class="puces" id="filtres-saveur"><legend class="invisible">Saveur</legend></fieldset>
+        <details class="plus">
+          <summary>Avec viande, poisson, légumes…</summary>
+          <fieldset class="puces" id="filtres-contient"><legend class="invisible">Contient</legend></fieldset>
+        </details>
+        <p id="compte" class="compte" aria-live="polite"></p>
+        <ul id="liste" class="fiches"></ul>
+      </section>
+
+      <section id="vue-frigo" data-titre="Qu’est-ce que j’ai ?" hidden>
+        <label class="etiquette" for="phrase">Dis ou écris ce que tu as</label>
+        <div class="champ-voix">
+          <input id="phrase" type="text" placeholder="des œufs, de la crème, des lardons…" autocomplete="off" enterkeyhint="done" />
+          <button id="micro" class="bouton-icone micro" type="button" aria-label="Dire ce que j’ai" hidden>
+            <svg aria-hidden="true"><use href="#i-micro" /></svg>
+          </button>
+        </div>
+        <p id="etat-voix" class="etat" role="status" aria-live="polite"></p>
+        <fieldset class="puces" id="ingredients-dispo"><legend class="etiquette">Ou coche tes ingrédients</legend></fieldset>
+        <button id="tout-decocher" class="bouton discret" type="button" hidden>Tout décocher</button>
+        <h2 class="intertitre" id="titre-possibles" hidden>Ce que tu peux cuisiner</h2>
+        <ul id="possibles" class="fiches"></ul>
+      </section>
+    </main>
+
+    <nav class="onglets" aria-label="Sections">
+      <button type="button" data-vue="scanner"><svg aria-hidden="true"><use href="#i-photo" /></svg><span>Ajouter</span></button>
+      <button type="button" data-vue="recettes" aria-current="page"><svg aria-hidden="true"><use href="#i-livre" /></svg><span>Mes recettes</span></button>
+      <button type="button" data-vue="frigo"><svg aria-hidden="true"><use href="#i-panier" /></svg><span>Ce que j’ai</span></button>
+    </nav>
+
+    <dialog id="fiche" class="feuille" aria-labelledby="fiche-titre">
+      <div class="feuille-haut">
+        <button class="bouton-icone" type="button" data-fermer aria-label="Fermer la fiche"><svg aria-hidden="true"><use href="#i-fermer" /></svg></button>
+      </div>
+      <article class="bristol" id="fiche-contenu"></article>
+      <div class="feuille-bas">
+        <button id="supprimer" class="bouton danger" type="button">Supprimer</button>
+        <button id="modifier" class="bouton principal" type="button">Modifier</button>
+      </div>
+    </dialog>
+
+    <dialog id="edition" class="feuille" aria-labelledby="edition-titre">
+      <form id="formulaire" method="dialog">
+        <div class="feuille-haut">
+          <h2 id="edition-titre">Vérifie la recette</h2>
+          <button class="bouton-icone" type="button" data-fermer aria-label="Annuler sans enregistrer"><svg aria-hidden="true"><use href="#i-fermer" /></svg></button>
+        </div>
+        <div class="feuille-corps">
+          <p class="aide" id="aide-edition">Corrige ce qui a été mal lu, puis enregistre.</p>
+          <label class="etiquette" for="f-titre">Titre</label>
+          <input id="f-titre" name="titre" required />
+          <label class="etiquette" for="f-infos">Pour combien, temps</label>
+          <input id="f-infos" name="infos" placeholder="Pour 4 personnes, 45 min" />
+          <label class="etiquette" for="f-ingredients">Ingrédients, un par ligne</label>
+          <textarea id="f-ingredients" name="ingredients" rows="8"></textarea>
+          <label class="etiquette" for="f-etapes">Préparation, une étape par paragraphe</label>
+          <textarea id="f-etapes" name="etapes" rows="10"></textarea>
+          <fieldset class="puces" id="f-categorie"><legend class="etiquette">C’est…</legend></fieldset>
+          <fieldset class="puces" id="f-saveur"><legend class="etiquette">Plutôt</legend></fieldset>
+          <fieldset class="puces" id="f-contient"><legend class="etiquette">Il y a</legend></fieldset>
+          <p class="aide">Les cases cochées d’avance sont devinées à partir des ingrédients. Tes corrections apprennent à l’application à mieux deviner.</p>
+          <p id="erreur-edition" class="erreur" role="alert"></p>
+        </div>
+        <div class="feuille-bas">
+          <button class="bouton" type="button" data-fermer>Annuler</button>
+          <button class="bouton principal" type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="reglages" class="feuille" aria-labelledby="reglages-titre">
+      <div class="feuille-haut">
+        <h2 id="reglages-titre">Sauvegarde</h2>
+        <button class="bouton-icone" type="button" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer" /></svg></button>
+      </div>
+      <div class="feuille-corps">
+        <p class="aide">Les recettes sont gardées sur ce téléphone seulement. Fais une copie de temps en temps et range-la ailleurs (mail, ordinateur).</p>
+        <button id="exporter" class="bouton principal" type="button">Faire une copie des recettes</button>
+        <label class="bouton" for="importer">Remettre une copie</label>
+        <input id="importer" class="invisible" type="file" accept="application/json,.json" />
+        <p id="etat-reglages" class="etat" role="status" aria-live="polite"></p>
+        <hr />
+        <p class="mentions">
+          Lecture des photos : PaddleOCR (Apache 2.0), directement sur le téléphone.<br />
+          Aliments : table Ciqual 2025, Anses (Licence Ouverte Etalab 2.0).<br />
+          Exemples de recettes pour l’apprentissage : METRO France (CC-BY 4.0).
+        </p>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

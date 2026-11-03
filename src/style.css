@@ -1,0 +1,572 @@
+/* Fiches bristol de cuisine : carte blanche, lignes bleues, marge rouge, encre marine. */
+:root {
+  color-scheme: light dark;
+  --boite: #e3e9f3;
+  --carte: #ffffff;
+  --encre: #15233f;
+  --encre-douce: #4a5878;
+  --ligne: #cbd8ee;
+  --marge: #d2374a;
+  --action: #1f3f8f;
+  --sur-action: #ffffff;
+  --danger: #b42335;
+  --focus: #e09a00;
+  --c-apéritif: #8f5d00;
+  --c-entrée: #2c7350;
+  --c-plat: #1f3f8f;
+  --c-accompagnement: #4b7319;
+  --c-dessert: #a82b55;
+  --c-sauce: #74479c;
+  --c-boisson: #17707f;
+  --c-autre: #5f6a85;
+  --pas: 1.9rem; /* hauteur d'une ligne de fiche */
+  --rayon: 0.6rem;
+  --titre: 'Alegreya', Georgia, serif;
+  --texte: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --boite: #0c1427;
+    --carte: #16213b;
+    --encre: #eef2fa;
+    --encre-douce: #b1bcd5;
+    --ligne: #283a63;
+    --marge: #ff7a88;
+    --action: #9db8ff;
+    --sur-action: #0c1427;
+    --danger: #ff8d99;
+    --focus: #ffc23d;
+    --c-apéritif: #f0b74a;
+    --c-entrée: #6fd19f;
+    --c-plat: #9db8ff;
+    --c-accompagnement: #a8d66b;
+    --c-dessert: #ff8fb4;
+    --c-sauce: #d1a6ff;
+    --c-boisson: #6fd6e6;
+    --c-autre: #b1bcd5;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  font-size: 118.75%; /* 19 px : lisible sans lunettes */
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--boite);
+  color: var(--encre);
+  font: 1rem/1.55 var(--texte);
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+h1,
+h2,
+h3 {
+  font-family: var(--titre);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+hr {
+  border: 0;
+  border-top: 2px dashed var(--ligne);
+  margin: 2rem 0;
+}
+[hidden] {
+  display: none !important; /* sinon display: flex des boutons l'emporte sur hidden */
+}
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Cadre --- */
+.haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.75rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.haut h1 {
+  font-size: 2rem;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+.onglets {
+  position: fixed;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--carte);
+  border-top: 2px solid var(--ligne);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 2;
+}
+.onglets button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 4.5rem;
+  border: 0;
+  border-top: 4px solid transparent;
+  background: none;
+  color: var(--encre-douce);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.onglets svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+.onglets [aria-current] {
+  color: var(--action);
+  border-top-color: var(--action);
+  font-weight: 700;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Boutons --- */
+.bouton,
+.grand-bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--action);
+  border-radius: var(--rayon);
+  background: var(--carte);
+  color: var(--action);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+.bouton svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.bouton.principal {
+  background: var(--action);
+  color: var(--sur-action);
+}
+.bouton.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.bouton.discret {
+  border-color: transparent;
+  background: none;
+  min-height: 3rem;
+  text-decoration: underline;
+}
+.bouton:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.grand-bouton {
+  flex-direction: column;
+  min-height: 11rem;
+  margin: 1rem 0;
+  border-style: dashed;
+  border-width: 3px;
+  font-size: 1.25rem;
+}
+.grand-bouton svg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.bouton-icone {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--encre);
+  cursor: pointer;
+}
+.bouton-icone svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.lien {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--action);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --- Textes --- */
+.aide,
+.compte,
+.mentions {
+  color: var(--encre-douce);
+}
+.mentions {
+  font-size: 0.85rem;
+}
+.etat:empty,
+.erreur:empty {
+  display: none;
+}
+.etat {
+  font-weight: 700;
+  color: var(--action);
+}
+.erreur {
+  font-weight: 700;
+  color: var(--danger);
+}
+.etiquette {
+  display: block;
+  font-weight: 700;
+  margin: 1.25rem 0 0.4rem;
+}
+.intertitre {
+  font-size: 1.5rem;
+  margin: 2rem 0 0.5rem;
+}
+
+/* --- Champs --- */
+input:not([type='checkbox'], [type='radio'], [type='file']),
+textarea {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--encre-douce);
+  border-radius: var(--rayon);
+  background: var(--carte);
+}
+textarea {
+  line-height: 1.6;
+  resize: vertical;
+}
+.champ-recherche {
+  position: relative;
+  margin: 0.5rem 0 1rem;
+}
+.champ-recherche svg {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--encre-douce);
+}
+.champ-recherche input {
+  padding-left: 2.8rem;
+}
+.champ-voix {
+  display: flex;
+  gap: 0.5rem;
+}
+.micro {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--action);
+  color: var(--sur-action);
+}
+.micro.ecoute {
+  background: var(--marge);
+  color: #fff;
+}
+
+/* --- Puces : cases à cocher en forme d'étiquettes --- */
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.75rem;
+}
+.puces legend.etiquette {
+  float: left;
+  width: 100%;
+}
+.puce {
+  position: relative;
+}
+.puce input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.puce span {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.35rem 1rem;
+  border: 2px solid var(--ligne);
+  border-radius: 2rem;
+  background: var(--carte);
+}
+.puce input:checked + span {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--sur-action);
+  font-weight: 700;
+}
+.puce input:checked + span::before {
+  content: '✓ ';
+  white-space: pre;
+}
+.puce input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.plus {
+  margin-bottom: 0.75rem;
+}
+.plus summary {
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  color: var(--action);
+  font-weight: 700;
+  cursor: pointer;
+}
+.plus[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+/* --- Fiches de la liste --- */
+.fiches {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.carte {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 3.1rem;
+  border: 0;
+  border-radius: 0.25rem;
+  text-align: left;
+  cursor: pointer;
+  background:
+    linear-gradient(90deg, transparent 2.2rem, var(--marge) 2.2rem, var(--marge) calc(2.2rem + 2px), transparent 0),
+    var(--carte);
+  box-shadow:
+    inset 0.45rem 0 0 var(--cat, var(--c-autre)),
+    0 1px 0 var(--ligne);
+}
+.carte-titre {
+  font-family: var(--titre);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.carte-resume,
+.carte-manque {
+  color: var(--encre-douce);
+}
+.carte-manque {
+  font-weight: 700;
+  color: var(--encre);
+}
+
+[data-cat='apéritif'] { --cat: var(--c-apéritif); }
+[data-cat='entrée'] { --cat: var(--c-entrée); }
+[data-cat='plat'] { --cat: var(--c-plat); }
+[data-cat='accompagnement'] { --cat: var(--c-accompagnement); }
+[data-cat='dessert'] { --cat: var(--c-dessert); }
+[data-cat='sauce'] { --cat: var(--c-sauce); }
+[data-cat='boisson'] { --cat: var(--c-boisson); }
+
+/* --- Pages photographiées --- */
+.pages {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.75rem;
+}
+.pages:empty {
+  display: none;
+}
+.pages img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--rayon);
+  display: block;
+}
+.pages .bouton {
+  font-size: 0.85rem;
+  padding: 0.25rem;
+}
+
+/* --- Feuilles (fenêtres plein écran sur téléphone) --- */
+.feuille {
+  width: 100%;
+  max-width: 40rem;
+  height: 100%;
+  max-height: 100%;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--boite);
+  color: var(--encre);
+}
+.feuille[open] {
+  display: flex;
+  flex-direction: column;
+}
+.feuille form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.feuille::backdrop {
+  background: rgb(12 20 39 / 0.6);
+}
+.feuille-haut,
+.feuille-bas {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--boite);
+}
+.feuille-haut {
+  justify-content: space-between;
+  padding-top: calc(0.6rem + env(safe-area-inset-top));
+}
+.feuille-haut h2 {
+  font-size: 1.5rem;
+}
+.feuille-haut .bouton-icone {
+  margin-left: auto;
+}
+.feuille-bas {
+  border-top: 2px solid var(--ligne);
+  padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));
+}
+.feuille-corps,
+.bristol {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 1rem 1.5rem;
+}
+
+/* La fiche ouverte : le moment marquant, une vraie fiche bristol réglée. */
+.bristol {
+  --marge-x: 2.5rem;
+  margin: 0 0.75rem;
+  padding: 0;
+  border-radius: 0.25rem 0.25rem 0 0;
+  background:
+    linear-gradient(90deg, transparent var(--marge-x), var(--marge) var(--marge-x), var(--marge) calc(var(--marge-x) + 2px), transparent 0),
+    var(--carte);
+  box-shadow: inset 0 0.5rem 0 var(--cat, var(--c-autre));
+}
+.bristol-tete {
+  padding: 1.5rem 1.1rem 1rem 3.4rem;
+  color: var(--encre-douce);
+}
+.bristol-tete h2 {
+  font-size: 2rem;
+  color: var(--encre);
+  margin-bottom: 0.4rem;
+}
+.bristol-tete p {
+  margin: 0;
+}
+/* Chaque ligne de texte repose sur une ligne bleue : tout est en multiples de --pas. */
+.bristol-lignes {
+  padding: 0 1.1rem var(--pas) 3.4rem;
+  line-height: var(--pas);
+  background:
+    linear-gradient(90deg, transparent var(--marge-x), var(--marge) var(--marge-x), var(--marge) calc(var(--marge-x) + 2px), transparent 0),
+    repeating-linear-gradient(transparent 0 calc(var(--pas) - 1px), var(--ligne) calc(var(--pas) - 1px) var(--pas));
+}
+.bristol h3 {
+  font-size: 1.3rem;
+  line-height: var(--pas);
+  padding-top: var(--pas);
+  color: var(--marge);
+}
+.bristol ul,
+.bristol ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.bristol ol li::marker {
+  font-family: var(--titre);
+  font-weight: 700;
+  color: var(--marge);
+}
+.feuille-bas .bouton {
+  flex: 1;
+}
+
+@media (min-width: 40rem) {
+  .feuille {
+    height: calc(100% - 3rem);
+    border-radius: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .feuille[open] {
+    animation: monte 0.22s ease-out;
+  }
+  .puce span,
+  .bouton {
+    transition: background-color 0.15s, color 0.15s;
+  }
+}
+@keyframes monte {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}

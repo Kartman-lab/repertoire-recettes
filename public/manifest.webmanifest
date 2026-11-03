@@ -1,0 +1,16 @@
+{
+  "name": "Mes recettes",
+  "short_name": "Recettes",
+  "description": "Photographier, ranger et retrouver les recettes des livres de cuisine.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e3e9f3",
+  "theme_color": "#1f3f8f",
+  "icons": [
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
